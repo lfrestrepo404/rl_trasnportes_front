@@ -1,0 +1,55 @@
+/* Sistema de diseño aprobado — guía de interfaces RL Transporte de Carga, sección 4 */
+:root {
+  /* Marca */
+  --color-primary: #102b50;
+  --color-secondary: #d71920;
+  --color-accent: #2563a6;
+
+  /* Fondos */
+  --color-background: #f3f5f8;
+  --color-surface: #ffffff;
+
+  /* Texto */
+  --color-text: #253247;
+  --color-text-muted: #687386;
+
+  /* Bordes */
+  --color-border: #dde2e9;
+
+  /* Estados (no intercambiar --color-danger con --color-secondary) */
+  --color-success: #16a36a;
+  --color-warning: #e9a23b;
+  --color-danger: #dc3545;
+  --color-info: #2563a6;
+
+  /* Tipografía */
+  --font-heading: 'Manrope', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  color-scheme: light;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-background);
+  color: var(--color-text);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+}
