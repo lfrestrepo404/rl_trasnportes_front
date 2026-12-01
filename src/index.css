@@ -53,3 +53,66 @@ h6 {
   font-family: var(--font-heading);
   font-weight: 700;
 }
+
+/* ---- Componentes base compartidos ---- */
+.pantalla-centro {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  color: var(--color-text-muted);
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.campo input {
+  font: inherit;
+  font-weight: 400;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.campo input:focus {
+  outline: 2px solid var(--color-accent);
+  outline-offset: -1px;
+  border-color: var(--color-accent);
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1.25rem;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Acción principal de cada vista: rojo de marca (guía 4.5) */
+.btn--primario {
+  background: var(--color-secondary);
+  color: #fff;
+}
+
+.btn--primario:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.btn--secundario {
+  background: var(--color-surface);
+  color: var(--color-accent);
+  border-color: var(--color-border);
+}
