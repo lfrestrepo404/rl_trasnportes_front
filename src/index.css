@@ -37,6 +37,17 @@
   box-sizing: border-box;
 }
 
+/* Scroll sutil en TODA la app: delgado e invisible hasta pasar el mouse
+   por el elemento que hace scroll (menú, tablas, paneles, etc.) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+*:hover {
+  scrollbar-color: var(--color-border) transparent;
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -55,6 +66,23 @@ h6 {
 }
 
 /* ---- Componentes base compartidos ---- */
+
+/* Título de página con línea roja corta debajo (firma de marca) */
+.titulo-pagina {
+  margin: 0;
+  font-size: 1.9rem;
+  color: var(--color-primary);
+}
+
+.titulo-pagina::after {
+  content: ''; /* un "elemento falso" generado por CSS, sin tocar el HTML */
+  display: block;
+  width: 40px;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 999px;
+  background: var(--color-secondary);
+}
 .pantalla-centro {
   min-height: 100vh;
   display: grid;
@@ -73,7 +101,8 @@ h6 {
   color: var(--color-primary);
 }
 
-.campo input {
+.campo input,
+.campo select {
   font: inherit;
   font-size: 0.9rem;
   font-weight: 400;
@@ -81,7 +110,7 @@ h6 {
   padding: 0 1rem;
   border: 1px solid transparent; /* borde invisible: solo aparece al enfocar */
   border-radius: 10px;
-  background: #f3f5f8; /* gris claro de relleno */
+  background-color: #f3f5f8; /* gris claro de relleno (background-color: no borra la flecha del select) */
   color: var(--color-text);
   transition: background 0.2s ease, border-color 0.2s ease;
 }
@@ -90,14 +119,16 @@ h6 {
   color: #a3acb9;
 }
 
-.campo input:hover {
-  background: #eef1f5;
+.campo input:hover,
+.campo select:hover {
+  background-color: #eef1f5;
 }
 
 /* Al enfocar: fondo blanco + borde azul de acento */
-.campo input:focus {
+.campo input:focus,
+.campo select:focus {
   outline: none;
-  background: var(--color-surface);
+  background-color: var(--color-surface);
   border-color: var(--color-accent);
 }
 
@@ -134,9 +165,10 @@ h6 {
   font: inherit;
   font-weight: 600;
   padding: 0.65rem 1.25rem;
-  border-radius: 8px;
+  border-radius: 999px; /* todos los botones en forma de píldora (estilo único) */
   border: 1px solid transparent;
   cursor: pointer;
+  transition: background 0.2s ease; /* todos los hovers con el mismo fundido suave */
 }
 
 .btn:disabled {
@@ -144,14 +176,23 @@ h6 {
   cursor: not-allowed;
 }
 
-/* Acción principal de cada vista: azul de marca */
+/* Botón principal (único estilo para acciones principales en toda la app):
+   azul de marca en reposo, rojo de marca al pasar el mouse. */
 .btn--primario {
   background: var(--color-primary);
   color: #fff;
 }
 
 .btn--primario:hover:not(:disabled) {
-  background: var(--color-accent);
+  background: var(--color-secondary);
+}
+
+/* Botón con ícono + texto (también sirve en enlaces <a>/<Link>) */
+.btn--con-icono {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  text-decoration: none;
 }
 
 /* Botón que ocupa todo el ancho disponible */
@@ -160,13 +201,12 @@ h6 {
   padding-block: 0.8rem;
 }
 
-/* Acción secundaria: rojo de marca solo como contorno (acento sutil) */
-.btn--secundario {
-  background: var(--color-surface);
-  color: var(--color-secondary);
-  border-color: var(--color-secondary);
+/* Botón neutro (ej. "Cancelar"): gris suave, sin protagonismo */
+.btn--neutro {
+  background: var(--color-background);
+  color: var(--color-text);
 }
 
-.btn--secundario:hover:not(:disabled) {
-  background: #fdecee;
+.btn--neutro:hover:not(:disabled) {
+  background: var(--color-border);
 }

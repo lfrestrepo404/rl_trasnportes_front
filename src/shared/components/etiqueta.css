@@ -1,0 +1,25 @@
+.etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Punto de color antes del texto: el estado no depende solo del color de fondo */
+.etiqueta::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.etiqueta--neutro { background: #eef1f5; color: #5b6576; }
+.etiqueta--info { background: #e6effa; color: var(--color-accent); }
+.etiqueta--exito { background: #e3f5ec; color: #0f8a58; }
+.etiqueta--advertencia { background: #fdf3e3; color: #b9771b; }
+.etiqueta--peligro { background: #fdecee; color: var(--color-danger); }
