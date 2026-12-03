@@ -3,6 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoginPage } from './modules/auth/LoginPage'
 import { RutaProtegida } from './modules/auth/RutaProtegida'
 import { InicioPage } from './modules/dashboard/InicioPage'
+import { PropietariosPage } from './modules/propietarios/PropietariosPage'
 import { EnConstruccion } from './shared/components/EnConstruccion'
 import { AppLayout } from './shared/layout/AppLayout'
 
@@ -24,6 +25,7 @@ function App() {
           <Route element={<RutaProtegida />}>
             <Route element={<AppLayout />}>
               <Route path="/" element={<InicioPage />} />
+              <Route path="/propietarios" element={<PropietariosPage />} />
               {/* Cualquier otra ruta del menú: módulo aún no construido */}
               <Route path="*" element={<EnConstruccion />} />
             </Route>
