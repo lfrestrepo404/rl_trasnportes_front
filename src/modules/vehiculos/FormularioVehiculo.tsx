@@ -1,8 +1,8 @@
 import { Plus, X } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
+import { BloqueDocumento } from '../../shared/components/BloqueDocumento'
 import { Campo } from '../../shared/components/Campo'
 import { nombreCompleto, type Propietario } from '../propietarios/datos'
-import { BloqueDocumento } from './BloqueDocumento'
 import { TIPOS_DOCUMENTO_VEHICULO, type DocumentoVehiculo, type Vehiculo } from './datos'
 
 // ─────────────────────────────────────────────────────────────

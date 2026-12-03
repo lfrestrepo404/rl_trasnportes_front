@@ -1,3 +1,4 @@
+import type { DocumentoDetallado } from '../../shared/components/BloqueDocumento'
 import { fechaEnDias } from '../../shared/lib/formato'
 
 // ─────────────────────────────────────────────────────────────
@@ -7,17 +8,8 @@ import { fechaEnDias } from '../../shared/lib/formato'
 // conductor y tráiler se asignan en un módulo aparte (RF-VEH-004 / RF-CON-003).
 // ─────────────────────────────────────────────────────────────
 
-/** RF-VEH-002: datos de cada documento del vehículo */
-export interface DocumentoVehiculo {
-  id: string
-  tipo: string // Tarjeta de propiedad, SOAT, … u otro configurable
-  numero: string
-  entidadEmisora: string // "Compañía o entidad emisora"
-  fechaExpedicion: string // 'AAAA-MM-DD'
-  fechaVencimiento: string // 'AAAA-MM-DD'
-  archivo: string // nombre del archivo (sin API no se sube)
-  observaciones: string
-}
+/** RF-VEH-002: datos de cada documento del vehículo (estructura compartida con conductores) */
+export type DocumentoVehiculo = DocumentoDetallado
 
 /** RF-VEH-001 */
 export interface Vehiculo {

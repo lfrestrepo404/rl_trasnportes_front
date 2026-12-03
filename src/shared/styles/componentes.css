@@ -239,8 +239,16 @@
 }
 
 .celda-persona__nombre {
+  display: block;
   font-weight: 600;
   color: var(--color-primary);
+}
+
+/* Segunda línea debajo del nombre (ej. identificación) */
+.celda-persona__secundario {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
 }
 
 /* Botón de ícono dentro de la tabla (editar, ver…) */

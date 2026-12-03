@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoginPage } from './modules/auth/LoginPage'
+import { ConductoresPage } from './modules/conductores/ConductoresPage'
 import { RutaProtegida } from './modules/auth/RutaProtegida'
 import { InicioPage } from './modules/dashboard/InicioPage'
 import { NotificacionesPage } from './modules/notificaciones/NotificacionesPage'
@@ -31,6 +32,7 @@ function App() {
               <Route path="/propietarios" element={<PropietariosPage />} />
               <Route path="/vehiculos" element={<VehiculosPage />} />
               <Route path="/trailers" element={<TrailersPage />} />
+              <Route path="/conductores" element={<ConductoresPage />} />
               <Route path="/notificaciones" element={<NotificacionesPage />} />
               {/* Cualquier otra ruta del menú: módulo aún no construido */}
               <Route path="*" element={<EnConstruccion />} />

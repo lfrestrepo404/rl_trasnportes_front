@@ -1,22 +1,45 @@
 import { Paperclip, Trash2 } from 'lucide-react'
-import { Campo } from '../../shared/components/Campo'
-import { EtiquetaEstado } from '../../shared/components/EtiquetaEstado'
-import { describirVencimiento, diasHasta } from '../../shared/lib/vencimientos'
-import type { DocumentoVehiculo } from './datos'
+import { describirVencimiento, diasHasta } from '../lib/vencimientos'
+import { Campo } from './Campo'
+import { EtiquetaEstado } from './EtiquetaEstado'
+
+/**
+ * Documento con detalle completo. Lo usan:
+ *  · vehículos (RF-VEH-002): con entidad emisora
+ *  · conductores (RF-CON-002): sin entidad emisora
+ */
+export interface DocumentoDetallado {
+  id: string
+  tipo: string
+  numero: string
+  entidadEmisora: string // solo vehículos ("Compañía o entidad emisora")
+  fechaExpedicion: string // 'AAAA-MM-DD'
+  fechaVencimiento: string // 'AAAA-MM-DD'
+  archivo: string // nombre del archivo (sin API no se sube)
+  observaciones: string
+}
 
 interface Props {
-  documento: DocumentoVehiculo
-  fijo: boolean // los 4 del RF no se quitan ni se renombran
+  documento: DocumentoDetallado
+  fijo: boolean // los documentos del RF no se quitan ni se renombran
+  conEntidadEmisora?: boolean // true en vehículos, false en conductores
   error?: string
-  onCambiar: (cambios: Partial<DocumentoVehiculo>) => void
+  onCambiar: (cambios: Partial<DocumentoDetallado>) => void
   onQuitar: () => void
 }
 
 /**
- * Un documento del vehículo (RF-VEH-002) en un bloque plegable.
+ * Un documento en un bloque plegable.
  * <details>/<summary> son etiquetas HTML nativas: abren y cierran sin estado de React.
  */
-export function BloqueDocumento({ documento, fijo, error, onCambiar, onQuitar }: Props) {
+export function BloqueDocumento({
+  documento,
+  fijo,
+  conEntidadEmisora = true,
+  error,
+  onCambiar,
+  onQuitar,
+}: Props) {
   const vencimiento = documento.fechaVencimiento
     ? describirVencimiento(diasHasta(documento.fechaVencimiento))
     : null
@@ -25,7 +48,7 @@ export function BloqueDocumento({ documento, fijo, error, onCambiar, onQuitar }:
     <details className="documento-plegable" open={!fijo || !!error}>
       <summary className="documento-plegable__resumen">
         <span className="documento-plegable__nombre">{documento.tipo || 'Otro documento'}</span>
-        {/* RF-VEH-002: días restantes y vencidos identificados visualmente */}
+        {/* Días restantes y vencidos identificados visualmente (RF-VEH-002 / RF-CON-002) */}
         {vencimiento ? (
           <EtiquetaEstado texto={vencimiento.texto} tono={vencimiento.tono} />
         ) : (
@@ -52,12 +75,14 @@ export function BloqueDocumento({ documento, fijo, error, onCambiar, onQuitar }:
           <Campo etiqueta="Número del documento">
             <input value={documento.numero} onChange={(e) => onCambiar({ numero: e.target.value })} />
           </Campo>
-          <Campo etiqueta="Compañía o entidad emisora">
-            <input
-              value={documento.entidadEmisora}
-              onChange={(e) => onCambiar({ entidadEmisora: e.target.value })}
-            />
-          </Campo>
+          {conEntidadEmisora && (
+            <Campo etiqueta="Compañía o entidad emisora">
+              <input
+                value={documento.entidadEmisora}
+                onChange={(e) => onCambiar({ entidadEmisora: e.target.value })}
+              />
+            </Campo>
+          )}
         </div>
 
         <div className="formulario__fila">
@@ -81,7 +106,7 @@ export function BloqueDocumento({ documento, fijo, error, onCambiar, onQuitar }:
         <label className="archivo">
           <Paperclip size={18} className="archivo__icono" />
           <span className="archivo__texto">
-            <span className="archivo__nombre">Archivo digital</span>
+            <span className="archivo__nombre">Archivo adjunto</span>
             <span className="archivo__estado">{documento.archivo || 'Adjuntar PDF o imagen'}</span>
           </span>
           <input
