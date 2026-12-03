@@ -1,41 +1,127 @@
+/* ===== Contenedor: divide la pantalla en 2 columnas iguales ===== */
 .login {
   min-height: 100vh;
   display: grid;
-  place-items: center;
-  padding: 1.5rem;
-  background: var(--color-background);
+  grid-template-columns: 1fr 1fr; /* 1fr = "una fracción" del espacio */
 }
 
-.login__card {
-  width: 100%;
-  max-width: 400px;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  box-shadow: 0 4px 16px rgba(16, 43, 80, 0.06);
-  padding: 2rem;
+/* ===== Mitad izquierda: carrusel ===== */
+.carrusel {
+  position: relative; /* las capas de adentro se ubican respecto a este cuadro */
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  justify-content: flex-end; /* texto abajo */
+  padding: 3rem;
+  color: #fff;
+  background: var(--color-primary); /* se ve mientras cargan las fotos */
+}
+
+/* Todas las fotos ocupan el panel completo, una encima de otra */
+.carrusel__foto {
+  position: absolute;
+  inset: 0; /* top, right, bottom y left en 0 = cubrir todo */
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta la foto sin deformarla */
+  opacity: 0; /* invisibles por defecto */
+  transition: opacity 1s ease; /* el cambio de opacidad tarda 1 s = efecto de fundido */
+}
+
+/* Solo la activa es visible */
+.carrusel__foto--activa {
+  opacity: 1;
+}
+
+/* Degradado: azul RL arriba (logo) y oscuro abajo (texto) para que se lean */
+.carrusel__sombra {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(16, 43, 80, 0.55) 0%,
+    rgba(16, 43, 80, 0) 30%,
+    rgba(10, 28, 54, 0) 50%,
+    rgba(10, 28, 54, 0.85) 100%
+  );
+}
+
+/* El texto queda por encima de las fotos y la sombra */
+.carrusel__texto {
+  position: relative;
+  z-index: 1;
+}
+
+.carrusel__texto h2 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+  line-height: 1.2;
+  max-width: 480px;
+}
+
+.carrusel__texto p {
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0.85;
+  max-width: 420px;
+}
+
+/* Indicadores (puntos) */
+.carrusel__puntos {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+}
+
+.carrusel__punto {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  transition: width 0.3s ease, background 0.3s ease;
+}
+
+/* El punto activo se alarga, como en la referencia */
+.carrusel__punto--activo {
+  width: 32px;
+  background: #fff;
+}
+
+/* ===== Mitad derecha: formulario centrado ===== */
+.login__contenido {
+  display: grid;
+  place-items: center; /* centra horizontal y vertical */
+  padding: 2rem;
+  background: var(--color-surface);
+}
+
+.login__form {
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
 }
 
 .login__logo {
-  width: 100%;
-  max-width: 260px;
-  align-self: center;
-  margin-bottom: 0.5rem;
+  width: 240px;
+  margin-bottom: 1rem;
+  align-self: center; /* centra solo este elemento dentro de la columna */
 }
 
 .login__titulo {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 2rem;
   color: var(--color-primary);
 }
 
 .login__sub {
-  margin: -0.75rem 0 0.25rem;
+  margin: -0.75rem 0 0.75rem;
   color: var(--color-text-muted);
-  font-size: 0.875rem;
+  font-size: 0.9rem;
 }
 
 .login__error {
@@ -47,10 +133,42 @@
   font-size: 0.875rem;
 }
 
+/* Fila "Recordarme" + "¿Olvidaste tu contraseña?" */
+.login__opciones {
+  display: flex;
+  justify-content: space-between; /* uno a cada extremo */
+  align-items: center;
+  font-size: 0.85rem;
+}
+
 .login__recordar {
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 0.875rem;
-  color: var(--color-text-muted);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.login__link {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.login__link:hover {
+  text-decoration: underline;
+}
+
+/* ===== Responsive: en pantallas pequeñas se oculta el panel ===== */
+@media (max-width: 900px) {
+  .login {
+    grid-template-columns: 1fr; /* una sola columna */
+  }
+
+  .carrusel {
+    display: none;
+  }
 }
