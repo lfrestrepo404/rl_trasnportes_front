@@ -3,7 +3,9 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoginPage } from './modules/auth/LoginPage'
 import { RutaProtegida } from './modules/auth/RutaProtegida'
 import { InicioPage } from './modules/dashboard/InicioPage'
+import { NotificacionesPage } from './modules/notificaciones/NotificacionesPage'
 import { PropietariosPage } from './modules/propietarios/PropietariosPage'
+import { TrailersPage } from './modules/trailers/TrailersPage'
 import { VehiculosPage } from './modules/vehiculos/VehiculosPage'
 import { EnConstruccion } from './shared/components/EnConstruccion'
 import { AppLayout } from './shared/layout/AppLayout'
@@ -28,6 +30,8 @@ function App() {
               <Route path="/" element={<InicioPage />} />
               <Route path="/propietarios" element={<PropietariosPage />} />
               <Route path="/vehiculos" element={<VehiculosPage />} />
+              <Route path="/trailers" element={<TrailersPage />} />
+              <Route path="/notificaciones" element={<NotificacionesPage />} />
               {/* Cualquier otra ruta del menú: módulo aún no construido */}
               <Route path="*" element={<EnConstruccion />} />
             </Route>

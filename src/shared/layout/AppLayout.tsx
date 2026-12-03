@@ -1,4 +1,5 @@
 import { Outlet } from 'react-router-dom'
+import { NotificacionesProvider } from '../../modules/notificaciones/NotificacionesProvider'
 import { Sidebar } from './Sidebar'
 import { Topbar } from './Topbar'
 import './layout.css'
@@ -10,14 +11,17 @@ import './layout.css'
  */
 export function AppLayout() {
   return (
-    <div className="app">
-      <Sidebar />
-      <div className="app__principal">
-        <Topbar />
-        <main className="app__contenido">
-          <Outlet />
-        </main>
+    // El proveedor envuelve TODO: topbar (campana) y páginas comparten las notificaciones
+    <NotificacionesProvider>
+      <div className="app">
+        <Sidebar />
+        <div className="app__principal">
+          <Topbar />
+          <main className="app__contenido">
+            <Outlet />
+          </main>
+        </div>
       </div>
-    </div>
+    </NotificacionesProvider>
   )
 }

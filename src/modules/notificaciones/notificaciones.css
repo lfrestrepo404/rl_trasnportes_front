@@ -1,0 +1,241 @@
+/* El contenedor es "relative" para que el menú se ubique justo debajo de la campana */
+.notificaciones {
+  position: relative;
+}
+
+.notificaciones__menu {
+  position: absolute;
+  top: calc(100% + 0.75rem); /* debajo del botón, con un pequeño espacio */
+  right: 0;
+  z-index: 50;
+  width: 400px;
+  max-width: calc(100vw - 2rem);
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 16px 40px rgba(16, 43, 80, 0.18);
+  overflow: hidden;
+  animation: menu-aparecer 0.18s ease;
+}
+
+@keyframes menu-aparecer {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.notificaciones__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem 0.75rem;
+}
+
+.notificaciones__titulo {
+  margin: 0;
+  font-size: 1.05rem;
+  color: var(--color-primary);
+}
+
+.notificaciones__enlace {
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.notificaciones__enlace:hover {
+  text-decoration: underline;
+}
+
+/* ── Filtros por categoría (píldoras) ── */
+.notificaciones__filtros {
+  display: flex;
+  gap: 0.4rem;
+  padding: 0 1.25rem 0.9rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.filtro {
+  padding: 0.35rem 0.8rem;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-background);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.filtro:hover {
+  color: var(--color-primary);
+}
+
+.filtro--activo {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.filtro--activo:hover {
+  color: #fff;
+}
+
+/* ── Lista ── */
+.notificaciones__lista {
+  max-height: 420px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.35rem 0;
+  list-style: none;
+}
+
+.notificaciones__vacio {
+  padding: 2rem 1.25rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+/* Fila: parte clickeable (botón) + acciones opcionales a la derecha */
+.notificacion {
+  display: flex;
+  align-items: center;
+  transition: background 0.15s ease;
+}
+
+.notificacion:hover {
+  background: var(--color-background);
+}
+
+.notificacion__principal {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.85rem 1.25rem;
+  border: none;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.notificacion__acciones {
+  flex-shrink: 0;
+  padding-right: 1rem;
+}
+
+/* Sin leer: fondo azul muy suave */
+.notificacion--sin-leer {
+  background: #f5f9fe;
+}
+
+.notificacion__icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+}
+
+/* Un color por tipo de notificación */
+.notificacion__icono--documento { background: #fdf3e3; color: #b9771b; }
+.notificacion__icono--viaje-incompleto { background: #fdf3e3; color: #b9771b; }
+.notificacion__icono--viaje-carga { background: #e6effa; color: var(--color-accent); }
+.notificacion__icono--viaje-finalizado { background: #e3f5ec; color: #0f8a58; }
+.notificacion__icono--pago { background: #eef1f5; color: var(--color-primary); }
+
+/* Urgente (ej. documento ya vencido): rojo */
+.notificacion__icono--urgente { background: #fdecee; color: var(--color-danger); }
+
+.notificacion__texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.notificacion__titulo {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.notificacion__detalle {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  line-height: 1.4;
+}
+
+.notificacion__tiempo {
+  margin-top: 0.15rem;
+  font-size: 0.72rem;
+  color: #a3acb9;
+}
+
+/* Punto rojo de "sin leer" */
+.notificacion__punto {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  margin-top: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-secondary);
+}
+
+.notificaciones__pie {
+  padding: 0.85rem 1.25rem;
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+/* ===== Página "Ver todas" ===== */
+.pagina-notificaciones__filtros {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.pagina-notificaciones__grupo + .pagina-notificaciones__grupo {
+  margin-top: 1.25rem;
+}
+
+.pagina-notificaciones__dia {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* En la página cada notificación es una fila con borde inferior y esquinas suaves */
+.pagina-notificaciones__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pagina-notificaciones__lista .notificacion {
+  border-radius: 12px;
+}
+
+.pagina-notificaciones__lista li + li {
+  margin-top: 0.25rem;
+}
+
+.pagina-notificaciones__vacia {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+}

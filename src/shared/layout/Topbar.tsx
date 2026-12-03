@@ -1,5 +1,6 @@
-import { Bell, Search } from 'lucide-react'
+import { Search } from 'lucide-react'
 import { useUsuario } from '../../modules/auth/useAuth'
+import { Notificaciones } from './Notificaciones'
 
 /** Iniciales para el avatar: "Luis Restrepo" → "LR" */
 function iniciales(nombre: string) {
@@ -23,11 +24,8 @@ export function Topbar() {
       </label>
 
       <div className="topbar__acciones">
-        {/* Notificaciones: el número es un dato quemado */}
-        <button type="button" className="topbar__icono" aria-label="Notificaciones">
-          <Bell size={20} strokeWidth={1.75} />
-          <span className="topbar__badge">3</span>
-        </button>
+        {/* Campana + menú de notificaciones (componente propio) */}
+        <Notificaciones />
 
         {usuario && (
           <div className="topbar__perfil">
