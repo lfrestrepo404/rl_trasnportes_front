@@ -1,0 +1,204 @@
+/* Estilos propios del dashboard.
+   Encabezado, selector, panel y tabla están en shared/styles/componentes.css */
+
+.dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* 5 tarjetas en una fila; en pantallas medianas se acomodan solas */
+.dashboard__indicadores {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+@media (max-width: 1300px) {
+  .dashboard__indicadores {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
+/* Filas de paneles: 2 columnas iguales */
+.dashboard__fila {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+/* Fila con la tabla: la tabla ocupa el doble que el panel de al lado */
+.dashboard__fila--ancha {
+  grid-template-columns: 2fr 1fr;
+}
+
+@media (max-width: 1200px) {
+  .dashboard__fila,
+  .dashboard__fila--ancha {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Tarjeta de indicador ===== */
+.indicador {
+  padding: 1.25rem;
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.indicador__cabecera {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.indicador__titulo {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.indicador__icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #fdecee; /* rosado muy suave */
+  color: var(--color-secondary); /* ícono en rojo de marca */
+}
+
+.indicador__valor {
+  margin: 0.9rem 0 0.35rem;
+  font-family: var(--font-heading);
+  font-size: 1.5rem; /* cabe "$ 59.700.000" en tarjetas angostas */
+  font-weight: 700;
+  color: var(--color-primary);
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.indicador__detalle {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+/* Tarjeta destacada (ref. 1): fondo azul RL, texto blanco */
+.indicador--destacada {
+  background: linear-gradient(150deg, var(--color-primary) 0%, var(--color-accent) 140%);
+}
+
+.indicador--destacada .indicador__titulo,
+.indicador--destacada .indicador__valor {
+  color: #fff;
+}
+
+.indicador--destacada .indicador__detalle {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.indicador--destacada .indicador__icono {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+}
+
+/* ===== Lista con ícono (documentos, pagos) ===== */
+.lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.lista__item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.lista__item:last-child {
+  border-bottom: none;
+}
+
+.lista__icono {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--color-background);
+  color: var(--color-primary);
+}
+
+.lista__texto {
+  flex: 1;
+  min-width: 0;
+}
+
+.lista__principal {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.lista__secundario {
+  margin: 0.15rem 0 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis; /* "texto muy larg…" */
+  white-space: nowrap;
+}
+
+.lista__valor {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  white-space: nowrap;
+}
+
+/* ===== Barras de gastos ===== */
+.barras {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.barras__etiquetas {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 0.35rem;
+  font-size: 0.85rem;
+  color: var(--color-text);
+}
+
+.barras__valor {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.barras__pista {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-background);
+  overflow: hidden;
+}
+
+.barras__relleno {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
