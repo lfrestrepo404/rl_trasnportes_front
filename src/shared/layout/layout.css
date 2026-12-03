@@ -1,0 +1,241 @@
+/* ===== Estructura general: tarjetas flotantes sobre fondo gris (ref. 1 y 2) ===== */
+.app {
+  display: grid;
+  grid-template-columns: 260px 1fr; /* sidebar de 260px, el resto para el contenido */
+  gap: 1rem; /* separación entre las tarjetas */
+  min-height: 100vh;
+  padding: 1rem;
+  background: var(--color-background);
+}
+
+.app__principal {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0; /* evita que tablas anchas desborden la pantalla */
+}
+
+.app__contenido {
+  flex: 1;
+  padding: 0.5rem 0.25rem;
+}
+
+/* ===== Sidebar: tarjeta blanca ===== */
+.sidebar {
+  position: sticky; /* se queda quieto al hacer scroll del contenido */
+  top: 1rem;
+  height: calc(100vh - 2rem); /* alto de la pantalla menos el margen de arriba y abajo */
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem 0; /* sin padding lateral: así la barra del activo toca el borde */
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.sidebar__logo {
+  width: 170px;
+  margin: 0 1.75rem 2rem;
+}
+
+.sidebar__nav {
+  flex: 1; /* ocupa el espacio sobrante: empuja "Cerrar sesión" al fondo */
+  overflow-y: auto; /* si el menú no cabe, hace scroll solo el menú */
+
+  /* Scroll sutil: invisible hasta pasar el mouse por el menú */
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.sidebar__nav:hover {
+  scrollbar-color: var(--color-border) transparent;
+}
+
+.sidebar__grupo + .sidebar__grupo {
+  margin-top: 1.5rem;
+}
+
+.sidebar__titulo {
+  margin: 0 0 0.5rem;
+  padding: 0 1.75rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #a3acb9;
+}
+
+.sidebar__item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  padding: 0.7rem 1.75rem;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.95rem;
+  color: #6b7585;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.sidebar__item:hover {
+  color: var(--color-primary);
+}
+
+/* Módulo activo (ref. 1): negrita + color oscuro, sin fondo */
+.sidebar__item--activo {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+/* ...y barra vertical pegada al borde izquierdo de la tarjeta */
+.sidebar__item--activo::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 15%;
+  height: 70%;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--color-secondary); /* rojo de marca: presente pero puntual */
+}
+
+.sidebar__salir {
+  margin-top: 1rem;
+}
+
+.sidebar__salir:hover {
+  color: var(--color-secondary);
+}
+
+/* ===== Topbar: tarjeta blanca ===== */
+.topbar {
+  position: sticky;
+  top: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 72px;
+  padding: 0 1.5rem;
+  border-radius: 20px;
+  background: var(--color-surface);
+}
+
+.topbar__busqueda {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 380px;
+  height: 44px;
+  padding: 0 1rem;
+  border-radius: 999px; /* forma de píldora */
+  background: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+.topbar__busqueda input {
+  flex: 1;
+  border: none;
+  background: none;
+  font: inherit;
+  font-size: 0.875rem;
+  color: var(--color-text);
+  outline: none;
+}
+
+.topbar__acciones {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.topbar__icono {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-background);
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.topbar__badge {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-secondary); /* rojo: solo como acento de atención */
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+
+.topbar__perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.topbar__avatar {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 0.875rem;
+}
+
+.topbar__nombre {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.topbar__rol {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--color-text-muted);
+  text-transform: capitalize;
+}
+
+/* ===== Pantallas medianas: sidebar solo con íconos ===== */
+@media (max-width: 1024px) {
+  .app {
+    grid-template-columns: 76px 1fr;
+  }
+
+  .sidebar__logo,
+  .sidebar__titulo,
+  .sidebar__item span {
+    display: none;
+  }
+
+  .sidebar__item {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .topbar__nombre,
+  .topbar__rol {
+    display: none;
+  }
+}

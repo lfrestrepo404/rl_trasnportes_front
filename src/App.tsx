@@ -1,8 +1,10 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { LoginPage } from './modules/auth/LoginPage'
 import { RutaProtegida } from './modules/auth/RutaProtegida'
 import { InicioPage } from './modules/dashboard/InicioPage'
+import { EnConstruccion } from './shared/components/EnConstruccion'
+import { AppLayout } from './shared/layout/AppLayout'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -15,11 +17,17 @@ function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <Routes>
+          {/* Pública */}
           <Route path="/login" element={<LoginPage />} />
+
+          {/* Protegidas: primero se valida la sesión, luego se dibuja el layout */}
           <Route element={<RutaProtegida />}>
-            <Route path="/" element={<InicioPage />} />
+            <Route element={<AppLayout />}>
+              <Route path="/" element={<InicioPage />} />
+              {/* Cualquier otra ruta del menú: módulo aún no construido */}
+              <Route path="*" element={<EnConstruccion />} />
+            </Route>
           </Route>
-          <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </BrowserRouter>
     </QueryClientProvider>
