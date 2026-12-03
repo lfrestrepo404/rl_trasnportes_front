@@ -119,6 +119,30 @@ h6 {
   color: #a3acb9;
 }
 
+/* Área de texto: misma apariencia que los inputs, pero alto libre */
+.campo textarea {
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 400;
+  padding: 0.75rem 1rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: #f3f5f8;
+  color: var(--color-text);
+  resize: vertical; /* solo se estira hacia abajo */
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.campo textarea:hover {
+  background-color: #eef1f5;
+}
+
+.campo textarea:focus {
+  outline: none;
+  background-color: var(--color-surface);
+  border-color: var(--color-accent);
+}
+
 .campo input:hover,
 .campo select:hover {
   background-color: #eef1f5;

@@ -1,14 +1,8 @@
 import { FileWarning } from 'lucide-react'
-import { EtiquetaEstado, type TonoEtiqueta } from '../../../shared/components/EtiquetaEstado'
+import { EtiquetaEstado } from '../../../shared/components/EtiquetaEstado'
 import { formatearFecha } from '../../../shared/lib/formato'
+import { describirVencimiento } from '../../../shared/lib/vencimientos'
 import { DOCUMENTOS_POR_VENCER } from '../datos'
-
-/** Texto y color según los días que faltan (RF-VEH-002: vencidos se identifican visualmente) */
-function estadoVencimiento(dias: number): { texto: string; tono: TonoEtiqueta } {
-  if (dias < 0) return { texto: `Vencido hace ${Math.abs(dias)} d`, tono: 'peligro' }
-  if (dias <= 15) return { texto: `Vence en ${dias} d`, tono: 'advertencia' }
-  return { texto: `Vence en ${dias} d`, tono: 'neutro' }
-}
 
 export function DocumentosPorVencer() {
   return (
@@ -20,7 +14,8 @@ export function DocumentosPorVencer() {
 
       <ul className="lista">
         {DOCUMENTOS_POR_VENCER.map((doc) => {
-          const estado = estadoVencimiento(doc.diasRestantes)
+          // Misma regla que en vehículos: alerta con un mes de anticipación (RF-VEH-002)
+          const estado = describirVencimiento(doc.diasRestantes)
           return (
             <li key={doc.documento + doc.recurso} className="lista__item">
               <span className="lista__icono">

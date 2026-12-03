@@ -43,3 +43,17 @@ export function enDias(n: number) {
   fecha.setDate(fecha.getDate() + n)
   return fecha
 }
+
+/** Igual que enDias, pero en texto 'AAAA-MM-DD' (formato de los <input type="date">). */
+export function fechaEnDias(n: number) {
+  const f = enDias(n)
+  const mes = String(f.getMonth() + 1).padStart(2, '0')
+  const dia = String(f.getDate()).padStart(2, '0')
+  return `${f.getFullYear()}-${mes}-${dia}`
+}
+
+/** Convierte 'AAAA-MM-DD' en Date (hora local, sin desfase de zona horaria). */
+export function leerFecha(texto: string) {
+  const [anio, mes, dia] = texto.split('-').map(Number)
+  return new Date(anio, mes - 1, dia)
+}
