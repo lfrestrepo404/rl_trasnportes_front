@@ -18,7 +18,8 @@
   top: 0;
   right: 0;
   bottom: 0;
-  width: min(704px, 100%); /* 704px o todo el ancho si la pantalla es más pequeña */
+  width: max(50vw, 704px); /* la mitad de la pantalla, pero nunca menos de 704px… */
+  max-width: 100%; /* …ni más ancho que la pantalla (celulares) */
   display: flex;
   flex-direction: column; /* cabecera / cuerpo (con scroll) / pie fijo */
   background: var(--color-surface);
